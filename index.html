@@ -8,43 +8,40 @@
     <style>
         :root {
             --bg-dark: #06040a;
-            --card-bg: rgba(255, 255, 255, 0.035);
+            --card-bg: rgba(255, 255, 255, 0.04);
             --gold: #d4af37;
             --rose: #e5a3a3;
             --text-main: #f5f5f7;
             --text-muted: #9ca3af;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
             font-family: 'Montserrat', sans-serif;
             min-height: 100vh;
-            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background-image: radial-gradient(circle at 50% 15%, #1e132b 0%, #06040a 75%);
+            background-image: radial-gradient(circle at 50% 15%, #20142e 0%, #06040a 75%);
+            padding: 20px;
         }
 
-        .stars {
+        /* Hidden YouTube Audio Container (No visible video) */
+        .yt-audio-box {
             position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* HIDDEN YOUTUBE AUDIO ENGINE */
-        #yt-hidden-container {
-            position: fixed;
-            width: 1px;
-            height: 1px;
+            width: 0;
+            height: 0;
+            overflow: hidden;
             opacity: 0;
             pointer-events: none;
-            z-index: -10;
         }
 
         /* 1. INTRO SCREEN BEFORE ENTERING */
@@ -59,12 +56,13 @@
             align-items: center;
             padding: 30px;
             text-align: center;
-            transition: opacity 1s ease, visibility 1s ease;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
         }
 
-        #intro-screen.fade-out {
+        #intro-screen.hide {
             opacity: 0;
             visibility: hidden;
+            pointer-events: none;
         }
 
         .intro-badge {
@@ -72,17 +70,17 @@
             letter-spacing: 4px;
             text-transform: uppercase;
             color: var(--gold);
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .intro-message {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.9rem;
+            font-size: 1.85rem;
             line-height: 1.65;
-            max-width: 640px;
+            max-width: 620px;
             color: #ffffff;
-            min-height: 135px;
-            margin-bottom: 35px;
+            min-height: 120px;
+            margin-bottom: 32px;
             font-style: italic;
         }
 
@@ -90,543 +88,479 @@
             background: transparent;
             border: 1px solid var(--gold);
             color: var(--gold);
-            padding: 15px 44px;
+            padding: 14px 40px;
             font-size: 0.9rem;
             letter-spacing: 3px;
             text-transform: uppercase;
             border-radius: 50px;
             cursor: pointer;
-            opacity: 0;
-            transform: translateY(15px);
-            transition: all 0.6s ease;
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.18);
-        }
-
-        .enter-btn.show {
-            opacity: 1;
-            transform: translateY(0);
+            transition: all 0.35s ease;
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.2);
         }
 
         .enter-btn:hover {
             background: var(--gold);
             color: #06040a;
-            box-shadow: 0 0 35px rgba(212, 175, 55, 0.55);
+            box-shadow: 0 0 32px rgba(212, 175, 55, 0.55);
         }
 
-        /* 2. APP SHELL & PAGE SWITCHER */
-        .app-wrapper {
-            position: relative;
-            z-index: 2;
+        /* 2. MAIN APP CONTAINER */
+        .app-container {
             width: 100%;
-            max-width: 680px;
-            padding: 20px;
+            max-width: 660px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            z-index: 2;
         }
 
-        /* Progress Dots Top */
-        .progress-dots {
+        /* Top Dots */
+        .dots {
             display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
+            gap: 8px;
+            margin-bottom: 20px;
         }
 
         .dot {
-            width: 28px;
-            height: 4px;
-            border-radius: 4px;
-            background: rgba(255, 255, 255, 0.15);
+            width: 24px;
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
             cursor: pointer;
-            transition: all 0.35s ease;
+            transition: all 0.3s ease;
         }
 
         .dot.active {
+            width: 38px;
             background: var(--gold);
-            width: 42px;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
         }
 
-        /* SINGLE PAGE CARD */
-        .page-card {
+        /* Individual Page */
+        .page {
             display: none;
             width: 100%;
             background: var(--card-bg);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 28px;
-            padding: 42px 30px;
-            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 26px;
+            padding: 38px 26px;
+            backdrop-filter: blur(14px);
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-            animation: slideFade 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
         }
 
-        .page-card.active {
+        .page.active {
             display: block;
+            animation: fadePage 0.45s ease;
         }
 
-        @keyframes slideFade {
-            from { opacity: 0; transform: translateY(18px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes fadePage {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .chapter-label {
+        .chapter {
             font-size: 0.72rem;
             letter-spacing: 3.5px;
             text-transform: uppercase;
             color: var(--gold);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .page-title {
+        .title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 2.5rem;
+            font-size: 2.45rem;
             font-weight: 600;
-            background: linear-gradient(to right, #fff, var(--rose), var(--gold));
+            background: linear-gradient(to right, #ffffff, var(--rose), var(--gold));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 24px;
         }
 
-        /* AUDIO PLAYER VISUALIZER (NO YOUTUBE SCREEN) */
-        .audio-box {
+        /* Custom Audio Control (No Video Shown) */
+        .player-pill {
             display: inline-flex;
             align-items: center;
-            gap: 16px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 12px 26px;
-            border-radius: 50px;
-            margin-bottom: 28px;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 10px 24px 10px 12px;
+            border-radius: 999px;
+            margin-bottom: 26px;
         }
 
-        .play-toggle {
-            width: 44px;
-            height: 44px;
+        .play-btn {
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             border: none;
             background: linear-gradient(135deg, var(--rose), var(--gold));
             color: #06040a;
-            font-size: 1rem;
-            font-weight: bold;
+            font-size: 0.95rem;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: transform 0.2s ease;
-            box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
         }
 
-        .play-toggle:hover {
-            transform: scale(1.08);
+        .play-btn:hover {
+            transform: scale(1.06);
         }
 
-        .equalizer {
+        .bars {
             display: flex;
             align-items: flex-end;
-            gap: 4px;
-            height: 20px;
+            gap: 3px;
+            height: 18px;
         }
 
         .bar {
             width: 3px;
-            height: 6px;
+            height: 5px;
             background: var(--gold);
             border-radius: 3px;
-            transition: height 0.2s ease;
         }
 
-        .equalizer.playing .bar:nth-child(1) { animation: bounce 0.7s infinite alternate; }
-        .equalizer.playing .bar:nth-child(2) { animation: bounce 0.5s infinite alternate 0.2s; }
-        .equalizer.playing .bar:nth-child(3) { animation: bounce 0.8s infinite alternate 0.1s; }
-        .equalizer.playing .bar:nth-child(4) { animation: bounce 0.6s infinite alternate 0.3s; }
-        .equalizer.playing .bar:nth-child(5) { animation: bounce 0.75s infinite alternate 0.15s; }
+        .bars.active .bar:nth-child(1) { animation: wave 0.6s infinite alternate; }
+        .bars.active .bar:nth-child(2) { animation: wave 0.45s infinite alternate 0.15s; }
+        .bars.active .bar:nth-child(3) { animation: wave 0.7s infinite alternate 0.1s; }
+        .bars.active .bar:nth-child(4) { animation: wave 0.55s infinite alternate 0.25s; }
+        .bars.active .bar:nth-child(5) { animation: wave 0.65s infinite alternate 0.05s; }
 
-        @keyframes bounce {
-            from { height: 5px; }
-            to { height: 20px; }
+        @keyframes wave {
+            from { height: 4px; }
+            to { height: 18px; }
         }
 
-        .audio-status {
+        .player-label {
             font-size: 0.8rem;
-            color: var(--text-muted);
-            letter-spacing: 1px;
+            color: #e5e7eb;
+            letter-spacing: 0.8px;
         }
 
-        /* ROMANTIC MESSAGE */
-        .romantic-text {
+        .message {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             line-height: 1.75;
-            color: #f4f4f5;
+            color: #f5f5f7;
             font-style: italic;
-            max-width: 560px;
+            max-width: 540px;
             margin: 0 auto;
         }
 
-        /* AZAR LOGO STYLING */
-        .azar-logo-wrap {
-            margin: 10px auto 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .azar-emblem {
+        /* AZAR LOGO */
+        .azar-brand {
+            display: inline-block;
             font-family: 'Cormorant Garamond', serif;
-            font-size: 4.2rem;
+            font-size: 3.8rem;
             font-weight: 700;
             letter-spacing: 12px;
             color: #ffffff;
-            text-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
-            border-top: 1px solid rgba(212, 175, 55, 0.4);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
-            padding: 8px 24px 8px 34px;
-            margin-bottom: 10px;
+            padding: 6px 22px 6px 34px;
+            margin: 6px auto 22px;
+            border-top: 1px solid rgba(212, 175, 55, 0.5);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+            text-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
         }
 
-        /* NAVIGATION BUTTONS */
-        .nav-controls {
+        /* Switch Buttons Bottom */
+        .switch-bar {
+            width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            width: 100%;
-            margin-top: 26px;
-            gap: 15px;
+            margin-top: 22px;
+            gap: 12px;
         }
 
-        .nav-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: var(--text-main);
-            padding: 12px 26px;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            letter-spacing: 1.5px;
+        .switch-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            padding: 11px 24px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            letter-spacing: 1.2px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
-        .nav-btn:hover:not(:disabled) {
+        .switch-btn:hover:not(:disabled) {
             border-color: var(--gold);
             color: var(--gold);
-            background: rgba(212, 175, 55, 0.08);
         }
 
-        .nav-btn:disabled {
+        .switch-btn:disabled {
             opacity: 0.25;
             cursor: not-allowed;
         }
 
-        .nav-btn.next-highlight {
-            border-color: rgba(212, 175, 55, 0.5);
+        .switch-btn.next-btn {
+            border-color: rgba(212, 175, 55, 0.55);
             color: var(--gold);
         }
 
-        @media (max-width: 600px) {
-            .page-card { padding: 34px 20px; }
-            .page-title { font-size: 2rem; }
-            .romantic-text { font-size: 1.32rem; }
-            .azar-emblem { font-size: 3.1rem; letter-spacing: 8px; }
+        .page-num {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 560px) {
+            .title { font-size: 2rem; }
+            .message { font-size: 1.3rem; }
             .intro-message { font-size: 1.4rem; }
+            .azar-brand { font-size: 2.9rem; letter-spacing: 8px; }
         }
     </style>
 </head>
 <body>
 
-    <canvas class="stars" id="starsCanvas"></canvas>
+    <!-- Invisible YouTube Audio Iframes (One per song, zero visible video) -->
+    <div class="yt-audio-box" id="audio-frames"></div>
 
-    <!-- INVISIBLE YOUTUBE AUDIO ENGINE -->
-    <div id="yt-hidden-container">
-        <div id="yt-player"></div>
-    </div>
-
-    <!-- 1. INTRO SCREEN BEFORE ENTERING -->
+    <!-- 1. INTRO MESSAGE BEFORE ENTERING -->
     <div id="intro-screen">
         <div class="intro-badge">For Fati • Before You Enter ✨</div>
-        <div class="intro-message" id="intro-typing"></div>
-        <button class="enter-btn" id="enterBtn" onclick="startJourney()">Step Inside ✨</button>
+        <div class="intro-message" id="intro-text"></div>
+        <button class="enter-btn" onclick="openSite()">Enter ✨</button>
     </div>
 
-    <!-- 2. MULTI-PAGE EXPERIENCE -->
-    <div class="app-wrapper">
+    <!-- 2. MULTI-PAGE SITE -->
+    <div class="app-container">
 
-        <!-- Page Indicator Dots -->
-        <div class="progress-dots" id="dots-container"></div>
+        <div class="dots" id="dots"></div>
 
         <!-- PAGE 1 -->
-        <div class="page-card active" data-page="0">
-            <div class="chapter-label">Chapter 01 / 06</div>
-            <h1 class="page-title">Timeless Echo</h1>
-            <div class="audio-box">
-                <button class="play-toggle" id="btn-0" onclick="toggleAudio(0)">❚❚</button>
-                <div class="equalizer playing" id="eq-0">
-                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="page active" id="page-0">
+            <div class="chapter">Page 01 / 06</div>
+            <h1 class="title">Melody I</h1>
+            <div class="player-pill">
+                <button class="play-btn" id="pbtn-0" onclick="toggleSong(0)">▶</button>
+                <div class="bars" id="bars-0">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
                 </div>
-                <span class="audio-status" id="status-0">Playing Melody</span>
+                <span class="player-label" id="plabel-0">Tap Play to Listen</span>
             </div>
-            <p class="romantic-text">
-                "Some melodies never fade away, just like the trace you leave behind every time we talk — deep, rare, and impossible to forget, Fati."
+            <p class="message">
+                "Some songs stay with you long after they end, just like the feeling you leave behind every time we talk, Fati — deep, calm, and unforgettable."
             </p>
         </div>
 
         <!-- PAGE 2 -->
-        <div class="page-card" data-page="1">
-            <div class="chapter-label">Chapter 02 / 06</div>
-            <h1 class="page-title">Your Presence</h1>
-            <div class="audio-box">
-                <button class="play-toggle" id="btn-1" onclick="toggleAudio(1)">▶</button>
-                <div class="equalizer" id="eq-1">
-                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="page" id="page-1">
+            <div class="chapter">Page 02 / 06</div>
+            <h1 class="title">Melody II</h1>
+            <div class="player-pill">
+                <button class="play-btn" id="pbtn-1" onclick="toggleSong(1)">▶</button>
+                <div class="bars" id="bars-1">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
                 </div>
-                <span class="audio-status" id="status-1">Tap to Play</span>
+                <span class="player-label" id="plabel-1">Tap Play to Listen</span>
             </div>
-            <p class="romantic-text">
-                "You carry an effortless grace that turns ordinary moments into something captivating. Without even trying, you stand apart from everyone else."
+            <p class="message">
+                "There is a rare energy in the way you carry yourself — effortless, warm, and naturally captivating without ever trying."
             </p>
         </div>
 
         <!-- PAGE 3 -->
-        <div class="page-card" data-page="2">
-            <div class="chapter-label">Chapter 03 / 06</div>
-            <h1 class="page-title">The Night We Met</h1>
-            <div class="audio-box">
-                <button class="play-toggle" id="btn-2" onclick="toggleAudio(2)">▶</button>
-                <div class="equalizer" id="eq-2">
-                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="page" id="page-2">
+            <div class="chapter">Page 03 / 06</div>
+            <h1 class="title">The Night We Met</h1>
+            <div class="player-pill">
+                <button class="play-btn" id="pbtn-2" onclick="toggleSong(2)">▶</button>
+                <div class="bars" id="bars-2">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
                 </div>
-                <span class="audio-status" id="status-2">Tap to Play</span>
+                <span class="player-label" id="plabel-2">Tap Play to Listen</span>
             </div>
-            <p class="romantic-text">
-                "Out of all the random days in life, the moment our paths crossed remains my favorite coincidence — the kind you never want to undo."
+            <p class="message">
+                "Out of all the random days and moments in life, crossing paths with you remains my favorite coincidence."
             </p>
         </div>
 
         <!-- PAGE 4 -->
-        <div class="page-card" data-page="3">
-            <div class="chapter-label">Chapter 04 / 06</div>
-            <h1 class="page-title">Quiet Thoughts</h1>
-            <div class="audio-box">
-                <button class="play-toggle" id="btn-3" onclick="toggleAudio(3)">▶</button>
-                <div class="equalizer" id="eq-3">
-                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="page" id="page-3">
+            <div class="chapter">Page 04 / 06</div>
+            <h1 class="title">Melody IV</h1>
+            <div class="player-pill">
+                <button class="play-btn" id="pbtn-3" onclick="toggleSong(3)">▶</button>
+                <div class="bars" id="bars-3">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
                 </div>
-                <span class="audio-status" id="status-3">Tap to Play</span>
+                <span class="player-label" id="plabel-3">Tap Play to Listen</span>
             </div>
-            <p class="romantic-text">
-                "Even in the quietest hours of the day, you are the thought that effortlessly brings warmth and a genuine smile to my mind."
+            <p class="message">
+                "Even in quiet moments when everything else slows down, you are the thought that quietly brings a genuine smile."
             </p>
         </div>
 
         <!-- PAGE 5 -->
-        <div class="page-card" data-page="4">
-            <div class="chapter-label">Chapter 05 / 06</div>
-            <h1 class="page-title">Worth Every Second</h1>
-            <div class="audio-box">
-                <button class="play-toggle" id="btn-4" onclick="toggleAudio(4)">▶</button>
-                <div class="equalizer" id="eq-4">
-                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="page" id="page-4">
+            <div class="chapter">Page 05 / 06</div>
+            <h1 class="title">Melody V</h1>
+            <div class="player-pill">
+                <button class="play-btn" id="pbtn-4" onclick="toggleSong(4)">▶</button>
+                <div class="bars" id="bars-4">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
                 </div>
-                <span class="audio-status" id="status-4">Tap to Play</span>
+                <span class="player-label" id="plabel-4">Tap Play to Listen</span>
             </div>
-            <p class="romantic-text">
-                "If time turned back, I would still choose every word, every conversation, and the chance to know the person you truly are."
+            <p class="message">
+                "If I could relive it all again, I would still choose every word, every moment, and getting to know who you truly are."
             </p>
         </div>
 
-        <!-- PAGE 6: AZAR ENDING -->
-        <div class="page-card" data-page="5">
-            <div class="chapter-label">Where It All Began ✨</div>
-            <div class="azar-logo-wrap">
-                <div class="azar-emblem">AZAR</div>
-            </div>
-            <p class="romantic-text">
-                "It all started with a simple encounter at <strong>AZAR</strong>. What seemed like an ordinary moment turned into a memory I still replay — because out of everyone there, you were the only one who truly stayed in my thoughts, Fati."
+        <!-- PAGE 6: AZAR MEMORY -->
+        <div class="page" id="page-5">
+            <div class="chapter">Where It Started ✨</div>
+            <div class="azar-brand">AZAR</div>
+            <p class="message">
+                "It all started with a simple moment at <strong>AZAR</strong>. What felt like an ordinary encounter became a memory I still replay — because out of everyone there, you were the only one who truly stayed in my mind, Fati."
             </p>
         </div>
 
-        <!-- SWITCH PAGE BUTTONS -->
-        <div class="nav-controls">
-            <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Previous</button>
-            <span style="font-size: 0.78rem; color: var(--text-muted); letter-spacing: 2px;" id="page-counter">01 / 06</span>
-            <button class="nav-btn next-highlight" id="nextBtn" onclick="changePage(1)">Next →</button>
+        <!-- SWITCH PAGE CONTROLS -->
+        <div class="switch-bar">
+            <button class="switch-btn" id="prevBtn" onclick="switchPage(-1)" disabled>← Prev</button>
+            <span class="page-num" id="pageNum">01 / 06</span>
+            <button class="switch-btn next-btn" id="nextBtn" onclick="switchPage(1)">Next →</button>
         </div>
 
     </div>
 
     <script>
-        // 1. INTRO TYPING EFFECT
-        const introText = "Before you enter, Fati... I wanted to create a small world where every song holds a piece of what makes you so special to me.";
-        let charIdx = 0;
+        // 1. INTRO TYPING MESSAGE
+        const introMsg = "Before you enter, Fati... I made this little space for you — five songs, five feelings, and the memory where it all started.";
+        let i = 0;
 
         function typeIntro() {
-            if (charIdx < introText.length) {
-                document.getElementById("intro-typing").innerHTML += introText.charAt(charIdx);
-                charIdx++;
-                setTimeout(typeIntro, 40);
-            } else {
-                document.getElementById("enterBtn").classList.add("show");
+            if (i < introMsg.length) {
+                document.getElementById("intro-text").innerHTML += introMsg.charAt(i);
+                i++;
+                setTimeout(typeIntro, 38);
             }
         }
-        window.onload = () => {
-            typeIntro();
-            buildDots();
-        };
 
-        // 2. YOUTUBE INVISIBLE AUDIO ENGINE
-        const trackIds = ['VeSOeLqcSfc', '4qUHx-PqXH8', 'KtlgYxa6BMU', 'naUqWQ-of6o', '41IaR01vEb0'];
-        let player;
-        let currentTrack = 0;
-        let isPlaying = false;
+        function openSite() {
+            document.getElementById("intro-screen").classList.add("hide");
+            toggleSong(0);
+        }
 
-        const tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(tag);
+        // 2. AUDIO ENGINE USING HIDDEN YOUTUBE IFRAMES (NO VIDEO SHOWN)
+        const songIds = [
+            "VeSOeLqcSfc",
+            "4qUHx-PqXH8",
+            "KtlgYxa6BMU",
+            "naUqWQ-of6o",
+            "41IaR01vEb0"
+        ];
+        let activeSong = -1;
 
-        function onYouTubeIframeAPIReady() {
-            player = new YT.Player('yt-player', {
-                height: '1',
-                width: '1',
-                videoId: trackIds[0],
-                playerVars: {
-                    'autoplay': 0,
-                    'controls': 0,
-                    'rel': 0,
-                    'playsinline': 1
-                },
-                events: {
-                    'onStateChange': onPlayerStateChange
-                }
+        function initAudioFrames() {
+            const box = document.getElementById("audio-frames");
+            songIds.forEach((id, idx) => {
+                const iframe = document.createElement("iframe");
+                iframe.id = `yt-audio-${idx}`;
+                iframe.allow = "autoplay; encrypted-media";
+                iframe.src = "";
+                box.appendChild(iframe);
             });
         }
 
-        function onPlayerStateChange(event) {
-            if (event.data === YT.PlayerState.PLAYING) {
-                isPlaying = true;
-                updateAudioUI(currentTrack, true);
-            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-                isPlaying = false;
-                updateAudioUI(currentTrack, false);
+        function stopAllSongs() {
+            for (let idx = 0; idx < songIds.length; idx++) {
+                const frame = document.getElementById(`yt-audio-${idx}`);
+                if (frame) frame.src = "";
+                const btn = document.getElementById(`pbtn-${idx}`);
+                const bars = document.getElementById(`bars-${idx}`);
+                const label = document.getElementById(`plabel-${idx}`);
+                if (btn) btn.innerText = "▶";
+                if (bars) bars.classList.remove("active");
+                if (label) label.innerText = "Tap Play to Listen";
             }
         }
 
-        function startJourney() {
-            document.getElementById('intro-screen').classList.add('fade-out');
-            playTrack(0);
-        }
+        function toggleSong(idx) {
+            if (idx >= songIds.length) return;
 
-        function playTrack(index) {
-            if (index >= trackIds.length) return;
-            currentTrack = index;
-            if (player && player.loadVideoById) {
-                player.loadVideoById(trackIds[index]);
-                isPlaying = true;
-                updateAudioUI(index, true);
+            if (activeSong === idx) {
+                // Pause current song
+                stopAllSongs();
+                activeSong = -1;
+                return;
             }
-        }
 
-        function toggleAudio(index) {
-            if (!player) return;
-            if (currentTrack !== index) {
-                playTrack(index);
-            } else {
-                if (isPlaying) {
-                    player.pauseVideo();
-                } else {
-                    player.playVideo();
-                }
+            stopAllSongs();
+            activeSong = idx;
+
+            const frame = document.getElementById(`yt-audio-${idx}`);
+            const btn = document.getElementById(`pbtn-${idx}`);
+            const bars = document.getElementById(`bars-${idx}`);
+            const label = document.getElementById(`plabel-${idx}`);
+
+            if (frame) {
+                frame.src = `https://www.youtube.com/embed/${songIds[idx]}?autoplay=1&enablejsapi=1`;
             }
+            if (btn) btn.innerText = "❚❚";
+            if (bars) bars.classList.add("active");
+            if (label) label.innerText = "Playing...";
         }
 
-        function updateAudioUI(activeIndex, playing) {
-            for (let i = 0; i < trackIds.length; i++) {
-                const btn = document.getElementById(`btn-${i}`);
-                const eq = document.getElementById(`eq-${i}`);
-                const status = document.getElementById(`status-${i}`);
-                if (!btn) continue;
-
-                if (i === activeIndex && playing) {
-                    btn.innerText = '❚❚';
-                    eq.classList.add('playing');
-                    status.innerText = 'Playing Melody';
-                } else {
-                    btn.innerText = '▶';
-                    eq.classList.remove('playing');
-                    status.innerText = 'Tap to Play';
-                }
-            }
-        }
-
-        // 3. MULTI-PAGE SWITCHER
+        // 3. PAGE SWITCHER (6 PAGES)
         let currentPage = 0;
         const totalPages = 6;
 
-        function buildDots() {
-            const container = document.getElementById('dots-container');
-            for (let i = 0; i < totalPages; i++) {
-                const dot = document.createElement('div');
-                dot.className = 'dot' + (i === 0 ? ' active' : '');
-                dot.onclick = () => goToPage(i);
-                container.appendChild(dot);
+        function initDots() {
+            const dotsEl = document.getElementById("dots");
+            for (let p = 0; p < totalPages; p++) {
+                const d = document.createElement("div");
+                d.className = "dot" + (p === 0 ? " active" : "");
+                d.onclick = () => goToPage(p);
+                dotsEl.appendChild(d);
             }
         }
 
-        function changePage(direction) {
-            const next = currentPage + direction;
-            if (next >= 0 && next < totalPages) {
-                goToPage(next);
+        function switchPage(step) {
+            const target = currentPage + step;
+            if (target >= 0 && target < totalPages) {
+                goToPage(target);
             }
         }
 
-        function goToPage(pageIndex) {
-            currentPage = pageIndex;
+        function goToPage(p) {
+            currentPage = p;
 
-            // Update active card
-            document.querySelectorAll('.page-card').forEach((card, idx) => {
-                card.classList.toggle('active', idx === currentPage);
+            for (let idx = 0; idx < totalPages; idx++) {
+                const pageEl = document.getElementById(`page-${idx}`);
+                if (pageEl) {
+                    pageEl.classList.toggle("active", idx === currentPage);
+                }
+            }
+
+            document.querySelectorAll(".dot").forEach((dot, idx) => {
+                dot.classList.toggle("active", idx === currentPage);
             });
 
-            // Update dots
-            document.querySelectorAll('.dot').forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === currentPage);
-            });
+            document.getElementById("prevBtn").disabled = (currentPage === 0);
+            document.getElementById("nextBtn").disabled = (currentPage === totalPages - 1);
+            document.getElementById("pageNum").innerText = `0${currentPage + 1} / 06`;
 
-            // Update buttons & counter
-            document.getElementById('prevBtn').disabled = (currentPage === 0);
-            document.getElementById('nextBtn').disabled = (currentPage === totalPages - 1);
-            document.getElementById('page-counter').innerText = `0${currentPage + 1} / 0${totalPages}`;
-
-            // Auto-switch song when changing page (Pages 0 to 4)
-            if (currentPage < trackIds.length) {
-                playTrack(currentPage);
+            // Stop previous song when switching page, auto-play song if page has one (0..4)
+            stopAllSongs();
+            activeSong = -1;
+            if (currentPage < songIds.length) {
+                toggleSong(currentPage);
             }
         }
 
-        // 4. FLOATING GOLD STARS BACKGROUND
-        const canvas = document.getElementById('starsCanvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const stars = Array.from({ length: 80 }, () => ({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            r: Math.random() * 1.5,
-            d: Math.random() * 0.4 + 0.1
-        }));
-
-        function animateStars() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = "rgba(212, 175, 55, 0.55)";
-            stars.forEach(s => {
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fill();
-                s.y -= s.d;
-                if (s.y < 0) s.y = canvas.height;
-            });
-            requestAnimationFrame(animateStars);
-        }
-        animateStars();
+        window.addEventListener("DOMContentLoaded", () => {
+            initAudioFrames();
+            initDots();
+            typeIntro();
+        });
     </script>
 </body>
 </html>
