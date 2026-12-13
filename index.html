@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #08060c;
+            --bg-dark: #07050b;
             --card-bg: rgba(255, 255, 255, 0.03);
             --gold: #d4af37;
             --rose: #e09f9f;
@@ -23,7 +23,7 @@
             font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
             min-height: 100vh;
-            background-image: radial-gradient(circle at 50% 0%, #1c1328 0%, #08060c 75%);
+            background-image: radial-gradient(circle at 50% 0%, #1b1226 0%, #07050b 75%);
         }
 
         .stars {
@@ -33,11 +33,11 @@
             z-index: 0;
         }
 
-        /* INTRO SCREEN */
+        /* 1. INTRO SCREEN BEFORE ENTERING */
         #intro-screen {
             position: fixed;
             inset: 0;
-            background: #060409;
+            background: #050408;
             z-index: 1000;
             display: flex;
             flex-direction: column;
@@ -63,10 +63,10 @@
 
         .intro-message {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.85rem;
+            font-size: 1.9rem;
             line-height: 1.65;
             max-width: 650px;
-            color: #fff;
+            color: #ffffff;
             min-height: 130px;
             margin-bottom: 35px;
             font-style: italic;
@@ -76,7 +76,7 @@
             background: transparent;
             border: 1px solid var(--gold);
             color: var(--gold);
-            padding: 15px 42px;
+            padding: 15px 44px;
             font-size: 0.95rem;
             letter-spacing: 3px;
             text-transform: uppercase;
@@ -95,15 +95,15 @@
 
         .enter-btn:hover {
             background: var(--gold);
-            color: #08060c;
+            color: #07050b;
             box-shadow: 0 0 35px rgba(212, 175, 55, 0.5);
         }
 
-        /* MAIN CONTAINER */
+        /* 2. MAIN CONTAINER */
         .container {
             position: relative;
             z-index: 1;
-            max-width: 780px;
+            max-width: 760px;
             margin: 0 auto;
             padding: 55px 20px 80px;
             text-align: center;
@@ -129,7 +129,7 @@
             margin-bottom: 45px;
         }
 
-        /* SONGS & MESSAGES LIST */
+        /* 3. SONGS + MESSAGES */
         .songs-section {
             display: flex;
             flex-direction: column;
@@ -150,7 +150,7 @@
         .song-card:hover, .song-card.playing {
             border-color: var(--gold);
             background: rgba(212, 175, 55, 0.04);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
         }
 
         .song-header {
@@ -164,14 +164,14 @@
 
         .song-number {
             font-size: 0.75rem;
-            letter-spacing: 2px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
             color: var(--gold);
         }
 
         .play-btn {
             background: linear-gradient(45deg, var(--rose), var(--gold));
-            color: #08060c;
+            color: #07050b;
             border: none;
             padding: 9px 22px;
             border-radius: 30px;
@@ -203,110 +203,69 @@
 
         .song-message {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.32rem;
-            line-height: 1.65;
+            font-size: 1.38rem;
+            line-height: 1.7;
             color: #f4f4f5;
             font-style: italic;
-            padding-top: 12px;
+            padding-top: 14px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        /* ZARA MEMORY SECTION */
+        /* 4. ZARA ENDING SECTION (NO DATE QUESTION) */
         .zara-card {
-            background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(15,12,22,0.95));
+            background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(12,9,18,0.96));
             border: 1px solid rgba(212, 175, 55, 0.35);
             border-radius: 24px;
-            padding: 45px 28px;
-            margin-bottom: 45px;
-            position: relative;
+            padding: 50px 30px;
+            margin-bottom: 30px;
+        }
+
+        .zara-tag {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 18px;
         }
 
         .zara-logo-box {
-            margin-bottom: 22px;
+            margin-bottom: 26px;
             display: flex;
             justify-content: center;
         }
 
         .zara-svg {
-            height: 46px;
-            fill: #ffffff;
-            letter-spacing: -3px;
-        }
-
-        .zara-tag {
-            font-size: 0.75rem;
-            letter-spacing: 3.5px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 14px;
+            height: 54px;
         }
 
         .zara-text {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            line-height: 1.75;
+            font-size: 1.55rem;
+            line-height: 1.8;
             color: #f5f5f7;
-            max-width: 600px;
-            margin: 0 auto 30px;
+            max-width: 610px;
+            margin: 0 auto;
         }
 
-        /* INTERACTIVE QUESTION */
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
-
-        .btn-yes {
-            background: linear-gradient(45deg, var(--rose), var(--gold));
-            color: #08060c;
-            border: none;
-            padding: 13px 34px;
-            border-radius: 30px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 0.95rem;
-            transition: transform 0.2s ease;
-        }
-
-        .btn-yes:hover { transform: scale(1.05); }
-
-        .btn-no {
-            background: transparent;
-            color: var(--text-muted);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 13px 26px;
-            border-radius: 30px;
-            cursor: pointer;
+        .zara-signature {
+            margin-top: 28px;
             font-size: 0.9rem;
-        }
-
-        #final-message {
-            display: none;
-            margin-top: 22px;
-            color: var(--gold);
-            font-size: 1.15rem;
-            font-weight: 500;
-            animation: fadeIn 0.6s ease;
+            letter-spacing: 2px;
+            color: var(--rose);
+            text-transform: uppercase;
         }
 
         footer {
-            margin-top: 50px;
+            margin-top: 45px;
             font-size: 0.8rem;
             color: var(--text-muted);
             opacity: 0.65;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         @media (max-width: 600px) {
             .hero-title { font-size: 2.6rem; }
-            .intro-message { font-size: 1.4rem; }
-            .zara-text { font-size: 1.3rem; }
+            .intro-message { font-size: 1.45rem; }
+            .zara-text { font-size: 1.35rem; }
         }
     </style>
 </head>
@@ -314,124 +273,118 @@
 
     <canvas class="stars" id="starsCanvas"></canvas>
 
-    <!-- 1. INTRO SCREEN BEFORE ENTERING -->
+    <!-- 1. MESSAGE BEFORE ENTERING -->
     <div id="intro-screen">
-        <div class="intro-badge">A Little Note Before You Enter ✨</div>
+        <div class="intro-badge">Before You Step Inside ✨</div>
         <div class="intro-message" id="intro-typing"></div>
-        <button class="enter-btn" id="enterBtn" onclick="enterSite()">Open Your Gift, Fati ❤️</button>
+        <button class="enter-btn" id="enterBtn" onclick="enterSite()">Enter, Fati ✨</button>
     </div>
 
-    <!-- 2. MAIN CONTENT -->
+    <!-- 2. MAIN SITE -->
     <div class="container">
         <h1 class="hero-title">For You, Fati</h1>
-        <p class="subtitle">Five songs, five feelings, and one unforgettable memory ✨</p>
+        <p class="subtitle">A collection of melodies and words that remind me of you ✨</p>
 
-        <!-- SONGS WITH MESSAGES BELOW EACH -->
+        <!-- 5 SONGS WITH MESSAGES BELOW EACH ONE -->
         <div class="songs-section">
 
             <!-- Song 1 -->
             <div class="song-card" id="card-0">
                 <div class="song-header">
-                    <span class="song-number">Track 01 • For Your Timeless Soul</span>
-                    <button class="play-btn" onclick="playSong(0, 'VeSOeLqcSfc')">▶ Play Song</button>
+                    <span class="song-number">01 • Timeless</span>
+                    <button class="play-btn" onclick="playSong(0, 'VeSOeLqcSfc')">▶ Listen</button>
                 </div>
                 <div class="video-wrapper">
                     <iframe id="frame-0" src="https://www.youtube.com/embed/VeSOeLqcSfc?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                 </div>
                 <p class="song-message">
-                    "Some melodies never fade, just like the feeling you leave behind every time we talk. Classic, deep, and impossible to forget."
+                    "Some melodies never lose their magic, just like the feeling you leave behind every single time we talk — deep, timeless, and impossible to forget."
                 </p>
             </div>
 
             <!-- Song 2 -->
             <div class="song-card" id="card-1">
                 <div class="song-header">
-                    <span class="song-number">Track 02 • For Your Presence</span>
-                    <button class="play-btn" onclick="playSong(1, '4qUHx-PqXH8')">▶ Play Song</button>
+                    <span class="song-number">02 • Your Energy</span>
+                    <button class="play-btn" onclick="playSong(1, '4qUHx-PqXH8')">▶ Listen</button>
                 </div>
                 <div class="video-wrapper">
                     <iframe id="frame-1" src="https://www.youtube.com/embed/4qUHx-PqXH8?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                 </div>
                 <p class="song-message">
-                    "You have a rare energy that effortlessly catches attention without even trying — warm, captivating, and completely one of a kind."
+                    "You have a rare presence that naturally stands out without even trying — warm, captivating, and effortlessly one of a kind."
                 </p>
             </div>
 
             <!-- Song 3 -->
             <div class="song-card" id="card-2">
                 <div class="song-header">
-                    <span class="song-number">Track 03 • The Night We Met</span>
-                    <button class="play-btn" onclick="playSong(2, 'KtlgYxa6BMU')">▶ Play Song</button>
+                    <span class="song-number">03 • The Night We Met</span>
+                    <button class="play-btn" onclick="playSong(2, 'KtlgYxa6BMU')">▶ Listen</button>
                 </div>
                 <div class="video-wrapper">
                     <iframe id="frame-2" src="https://www.youtube.com/embed/KtlgYxa6BMU?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                 </div>
                 <p class="song-message">
-                    "Out of all the random days in life, the moment our paths crossed is still my favorite coincidence."
+                    "Out of all the random moments in life, the day our paths crossed remains my favorite coincidence."
                 </p>
             </div>
 
             <!-- Song 4 -->
             <div class="song-card" id="card-3">
                 <div class="song-header">
-                    <span class="song-number">Track 04 • Quiet Moments</span>
-                    <button class="play-btn" onclick="playSong(3, 'naUqWQ-of6o')">▶ Play Song</button>
+                    <span class="song-number">04 • Quiet Thoughts</span>
+                    <button class="play-btn" onclick="playSong(3, 'naUqWQ-of6o')">▶ Listen</button>
                 </div>
                 <div class="video-wrapper">
                     <iframe id="frame-3" src="https://www.youtube.com/embed/naUqWQ-of6o?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                 </div>
                 <p class="song-message">
-                    "Even in the quietest moments of the day, you are the thought that brings a genuine smile to my face."
+                    "Even in the quietest hours of the day, you are the thought that effortlessly brings peace and a genuine smile to my mind."
                 </p>
             </div>
 
             <!-- Song 5 -->
             <div class="song-card" id="card-4">
                 <div class="song-header">
-                    <span class="song-number">Track 05 • Always Worth It</span>
-                    <button class="play-btn" onclick="playSong(4, '41IaR01vEb0')">▶ Play Song</button>
+                    <span class="song-number">05 • Rare & True</span>
+                    <button class="play-btn" onclick="playSong(4, '41IaR01vEb0')">▶ Listen</button>
                 </div>
                 <div class="video-wrapper">
                     <iframe id="frame-4" src="https://www.youtube.com/embed/41IaR01vEb0?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                 </div>
                 <p class="song-message">
-                    "If I had to choose all over again, I would still pick every conversation, every laugh, and every second spent knowing you."
+                    "If time went back, I would still choose every word, every moment, and the chance to know the person you are."
                 </p>
             </div>
 
         </div>
 
-        <!-- ZARA MEETING MEMORY & FINAL QUESTION -->
+        <!-- ZARA MEETING ENDING WITH ZARA LOGO -->
         <div class="zara-card">
-            <div class="zara-tag">Where Our Story Started ✨</div>
+            <div class="zara-tag">Where It All Began ✨</div>
 
-            <!-- ZARA LOGO -->
             <div class="zara-logo-box">
-                <svg class="zara-svg" viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
-                    <text x="50%" y="68" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="78" letter-spacing="-6" fill="#ffffff">ZARA</text>
+                <svg class="zara-svg" viewBox="0 0 340 95" xmlns="http://www.w3.org/2000/svg">
+                    <text x="50%" y="72" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="84" letter-spacing="-7" fill="#ffffff">ZARA</text>
                 </svg>
             </div>
 
             <p class="zara-text">
-                Do you remember that day at <strong>ZARA</strong>? What felt like an ordinary moment turned into a memory I still replay in my head. Out of everyone around, you were the only one who truly stood out.<br><br>
-                So tell me, Fati... when are we creating our next memory together? ☕🌹
+                It all started with a simple encounter at <strong>ZARA</strong>. What seemed like an ordinary day turned into a memory I still replay in my mind — because out of everyone around, you were the only one who truly stayed in my thoughts.
             </p>
 
-            <div class="btn-group">
-                <button class="btn-yes" onclick="acceptInvite()">Whenever you say ❤️</button>
-                <button class="btn-no" id="noBtn" onmouseover="moveBtn()" onclick="moveBtn()">No</button>
-            </div>
-            <p id="final-message">It's a date, Fati! Looking forward to seeing you soon ✨🌹</p>
+            <div class="zara-signature">Always appreciated, Fati 🤍</div>
         </div>
 
         <footer>
-            Made with care & attention — Exclusively for Fati ✨
+            Crafted exclusively for Fati ✨
         </footer>
     </div>
 
     <script>
-        // 1. INTRO TYPEWRITER MESSAGE
-        const introText = "Before you enter, Fati... I just want you to know that some people walk into our life by chance and quietly become our favorite part of the day. This little space was made just for you.";
+        // 1. INTRO TYPING MESSAGE
+        const introText = "Before you enter, Fati... I just want you to know that some people walk into our lives by chance and quietly become our favorite part of the day. This small space was made just for you.";
         let idx = 0;
 
         function typeIntro() {
@@ -451,7 +404,7 @@
             playSong(0, 'VeSOeLqcSfc');
         }
 
-        // 3. PLAY SELECTED SONG & STOP OTHERS
+        // 3. PLAY ONE SONG AT A TIME
         const allIds = ['VeSOeLqcSfc', '4qUHx-PqXH8', 'KtlgYxa6BMU', 'naUqWQ-of6o', '41IaR01vEb0'];
         function playSong(index, videoId) {
             allIds.forEach((id, i) => {
@@ -467,20 +420,7 @@
             });
         }
 
-        // 4. RUNAWAY NO BUTTON
-        function moveBtn() {
-            const btn = document.getElementById('noBtn');
-            const x = Math.random() * 160 - 80;
-            const y = Math.random() * 90 - 45;
-            btn.style.transform = `translate(${x}px, ${y}px)`;
-        }
-
-        function acceptInvite() {
-            document.getElementById('final-message').style.display = 'block';
-            document.getElementById('noBtn').style.display = 'none';
-        }
-
-        // 5. FLOATING GOLD STARS
+        // 4. FLOATING GOLD STARS
         const canvas = document.getElementById('starsCanvas');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
