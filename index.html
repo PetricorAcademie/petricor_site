@@ -26,18 +26,7 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            overflow: hidden;
-        }
-
-        /* Hidden YouTube Audio (Zero Video Shown) */
-        #audio-engine {
-            position: fixed;
-            width: 1px;
-            height: 1px;
-            left: -9999px;
-            top: -9999px;
-            opacity: 0;
-            pointer-events: none;
+            overflow-x: hidden;
         }
 
         /* 1. INTRO SCREEN BEFORE ENTERING */
@@ -52,7 +41,7 @@
             align-items: center;
             padding: 30px;
             text-align: center;
-            transition: opacity 0.7s ease, visibility 0.7s ease;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
         }
 
         #intro-screen.closed {
@@ -135,7 +124,7 @@
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(212, 175, 55, 0.3);
             border-radius: 26px;
-            padding: 40px 26px;
+            padding: 34px 24px;
             backdrop-filter: blur(14px);
             text-align: center;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
@@ -143,11 +132,11 @@
 
         .slide-card.active {
             display: block;
-            animation: popIn 0.45s ease;
+            animation: popIn 0.4s ease;
         }
 
         @keyframes popIn {
-            from { opacity: 0; transform: translateY(14px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -161,69 +150,29 @@
 
         .slide-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 2.5rem;
+            font-size: 2.35rem;
             background: linear-gradient(to right, #fff, var(--rose), var(--gold));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
-        /* Audio Control Bar (No Video) */
-        .audio-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            padding: 10px 24px 10px 12px;
-            border-radius: 50px;
-            margin-bottom: 26px;
+        /* VISIBLE YOUTUBE VIDEO PLAYER */
+        .yt-video-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            margin-bottom: 24px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
-        .play-circle {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
+        .yt-video-box iframe {
+            width: 100%;
+            height: 100%;
             border: none;
-            background: linear-gradient(135deg, var(--rose), var(--gold));
-            color: #06040a;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .wave-bars {
-            display: flex;
-            align-items: flex-end;
-            gap: 3px;
-            height: 18px;
-        }
-
-        .wave-bars span {
-            width: 3px;
-            height: 5px;
-            background: var(--gold);
-            border-radius: 3px;
-        }
-
-        .wave-bars.on span:nth-child(1) { animation: eq 0.6s infinite alternate; }
-        .wave-bars.on span:nth-child(2) { animation: eq 0.45s infinite alternate 0.15s; }
-        .wave-bars.on span:nth-child(3) { animation: eq 0.7s infinite alternate 0.1s; }
-        .wave-bars.on span:nth-child(4) { animation: eq 0.55s infinite alternate 0.25s; }
-        .wave-bars.on span:nth-child(5) { animation: eq 0.65s infinite alternate 0.05s; }
-
-        @keyframes eq {
-            from { height: 4px; }
-            to { height: 18px; }
-        }
-
-        .audio-txt {
-            font-size: 0.8rem;
-            color: #e5e7eb;
-            letter-spacing: 0.8px;
         }
 
         .love-note {
@@ -232,7 +181,7 @@
             line-height: 1.75;
             color: #f5f5f7;
             font-style: italic;
-            max-width: 530px;
+            max-width: 540px;
             margin: 0 auto;
         }
 
@@ -303,8 +252,6 @@
 </head>
 <body>
 
-    <div id="audio-engine"></div>
-
     <!-- INTRO SCREEN -->
     <div id="intro-screen">
         <div class="intro-badge">For Fati • Before You Enter ✨</div>
@@ -320,10 +267,8 @@
         <div class="slide-card active" id="slide-0">
             <div class="step-tag">Chapter 01 / 06</div>
             <h1 class="slide-title">Timeless Echo</h1>
-            <div class="audio-pill">
-                <button class="play-circle" id="btn-0" onclick="playPause(0)">▶</button>
-                <div class="wave-bars" id="wave-0"><span></span><span></span><span></span><span></span><span></span></div>
-                <span class="audio-txt" id="txt-0">Tap Play to Listen</span>
+            <div class="yt-video-box">
+                <iframe id="yt-0" data-src="https://www.youtube-nocookie.com/embed/VeSOeLqcSfc?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <p class="love-note">
                 "Some songs stay with you long after they end, just like the feeling you leave behind every time we talk, Fati — deep, calm, and unforgettable."
@@ -334,10 +279,8 @@
         <div class="slide-card" id="slide-1">
             <div class="step-tag">Chapter 02 / 06</div>
             <h1 class="slide-title">Your Presence</h1>
-            <div class="audio-pill">
-                <button class="play-circle" id="btn-1" onclick="playPause(1)">▶</button>
-                <div class="wave-bars" id="wave-1"><span></span><span></span><span></span><span></span><span></span></div>
-                <span class="audio-txt" id="txt-1">Tap Play to Listen</span>
+            <div class="yt-video-box">
+                <iframe id="yt-1" data-src="https://www.youtube-nocookie.com/embed/4qUHx-PqXH8?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <p class="love-note">
                 "There is a rare energy in the way you carry yourself — effortless, warm, and naturally captivating without ever trying."
@@ -348,10 +291,8 @@
         <div class="slide-card" id="slide-2">
             <div class="step-tag">Chapter 03 / 06</div>
             <h1 class="slide-title">The Night We Met</h1>
-            <div class="audio-pill">
-                <button class="play-circle" id="btn-2" onclick="playPause(2)">▶</button>
-                <div class="wave-bars" id="wave-2"><span></span><span></span><span></span><span></span><span></span></div>
-                <span class="audio-txt" id="txt-2">Tap Play to Listen</span>
+            <div class="yt-video-box">
+                <iframe id="yt-2" data-src="https://www.youtube-nocookie.com/embed/KtlgYxa6BMU?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <p class="love-note">
                 "Out of all the random days and moments in life, crossing paths with you remains my favorite coincidence."
@@ -362,10 +303,8 @@
         <div class="slide-card" id="slide-3">
             <div class="step-tag">Chapter 04 / 06</div>
             <h1 class="slide-title">Quiet Thoughts</h1>
-            <div class="audio-pill">
-                <button class="play-circle" id="btn-3" onclick="playPause(3)">▶</button>
-                <div class="wave-bars" id="wave-3"><span></span><span></span><span></span><span></span><span></span></div>
-                <span class="audio-txt" id="txt-3">Tap Play to Listen</span>
+            <div class="yt-video-box">
+                <iframe id="yt-3" data-src="https://www.youtube-nocookie.com/embed/naUqWQ-of6o?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <p class="love-note">
                 "Even in quiet moments when everything else slows down, you are the thought that quietly brings a genuine smile."
@@ -376,10 +315,8 @@
         <div class="slide-card" id="slide-4">
             <div class="step-tag">Chapter 05 / 06</div>
             <h1 class="slide-title">Worth Every Second</h1>
-            <div class="audio-pill">
-                <button class="play-circle" id="btn-4" onclick="playPause(4)">▶</button>
-                <div class="wave-bars" id="wave-4"><span></span><span></span><span></span><span></span><span></span></div>
-                <span class="audio-txt" id="txt-4">Tap Play to Listen</span>
+            <div class="yt-video-box">
+                <iframe id="yt-4" data-src="https://www.youtube-nocookie.com/embed/41IaR01vEb0?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <p class="love-note">
                 "If I could relive it all again, I would still choose every word, every moment, and getting to know who you truly are."
@@ -417,48 +354,20 @@
 
         function enterSite() {
             document.getElementById("intro-screen").classList.add("closed");
-            playPause(0);
+            loadVideoForSlide(0);
         }
 
-        const tracks = ["VeSOeLqcSfc", "4qUHx-PqXH8", "KtlgYxa6BMU", "naUqWQ-of6o", "41IaR01vEb0"];
-        let currentAudio = -1;
-
-        function buildAudioFrames() {
-            const box = document.getElementById("audio-engine");
-            tracks.forEach((id, i) => {
-                const f = document.createElement("iframe");
-                f.id = `yt-frame-${i}`;
-                f.allow = "autoplay; encrypted-media";
-                box.appendChild(f);
-            });
-        }
-
-        function stopAll() {
-            for (let i = 0; i < tracks.length; i++) {
-                const f = document.getElementById(`yt-frame-${i}`);
-                if (f) f.src = "";
-                const b = document.getElementById(`btn-${i}`);
-                const w = document.getElementById(`wave-${i}`);
-                const t = document.getElementById(`txt-${i}`);
-                if (b) b.innerText = "▶";
-                if (w) w.classList.remove("on");
-                if (t) t.innerText = "Tap Play to Listen";
+        function loadVideoForSlide(index) {
+            for (let i = 0; i < 5; i++) {
+                const frame = document.getElementById(`yt-${i}`);
+                if (!frame) continue;
+                if (i === index) {
+                    const baseSrc = frame.getAttribute("data-src");
+                    frame.src = `${baseSrc}&autoplay=1`;
+                } else {
+                    frame.src = "";
+                }
             }
-        }
-
-        function playPause(i) {
-            if (i >= tracks.length) return;
-            if (currentAudio === i) {
-                stopAll();
-                currentAudio = -1;
-                return;
-            }
-            stopAll();
-            currentAudio = i;
-            document.getElementById(`yt-frame-${i}`).src = `https://www.youtube.com/embed/${tracks[i]}?autoplay=1&enablejsapi=1`;
-            document.getElementById(`btn-${i}`).innerText = "❚❚";
-            document.getElementById(`wave-${i}`).classList.add("on");
-            document.getElementById(`txt-${i}`).innerText = "Playing...";
         }
 
         let activeSlide = 0;
@@ -489,13 +398,10 @@
             document.getElementById("nextBtn").disabled = (activeSlide === totalSlides - 1);
             document.getElementById("counterTxt").innerText = `0${activeSlide + 1} / 06`;
 
-            stopAll();
-            currentAudio = -1;
-            if (activeSlide < tracks.length) playPause(activeSlide);
+            loadVideoForSlide(activeSlide);
         }
 
         window.addEventListener("DOMContentLoaded", () => {
-            buildAudioFrames();
             buildDots();
             runIntro();
         });
