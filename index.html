@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For Fati ✨</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #09070d;
+            --bg-dark: #08060c;
             --card-bg: rgba(255, 255, 255, 0.03);
             --gold: #d4af37;
             --rose: #e09f9f;
@@ -23,7 +23,7 @@
             font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
             min-height: 100vh;
-            background-image: radial-gradient(circle at 50% 0%, #1d1429 0%, #09070d 75%);
+            background-image: radial-gradient(circle at 50% 0%, #1c1328 0%, #08060c 75%);
         }
 
         .stars {
@@ -33,11 +33,11 @@
             z-index: 0;
         }
 
-        /* INTRO SCREEN BEFORE ENTERING */
+        /* INTRO SCREEN */
         #intro-screen {
             position: fixed;
             inset: 0;
-            background: #07050a;
+            background: #060409;
             z-index: 1000;
             display: flex;
             flex-direction: column;
@@ -45,7 +45,7 @@
             align-items: center;
             padding: 30px;
             text-align: center;
-            transition: opacity 1.2s ease, visibility 1.2s ease;
+            transition: opacity 1.1s ease, visibility 1.1s ease;
         }
 
         #intro-screen.fade-out {
@@ -59,13 +59,12 @@
             text-transform: uppercase;
             color: var(--gold);
             margin-bottom: 25px;
-            opacity: 0.85;
         }
 
         .intro-message {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.9rem;
-            line-height: 1.6;
+            font-size: 1.85rem;
+            line-height: 1.65;
             max-width: 650px;
             color: #fff;
             min-height: 130px;
@@ -96,17 +95,17 @@
 
         .enter-btn:hover {
             background: var(--gold);
-            color: #09070d;
+            color: #08060c;
             box-shadow: 0 0 35px rgba(212, 175, 55, 0.5);
         }
 
-        /* MAIN CONTENT */
+        /* MAIN CONTAINER */
         .container {
             position: relative;
             z-index: 1;
-            max-width: 850px;
+            max-width: 780px;
             margin: 0 auto;
-            padding: 50px 20px 80px;
+            padding: 55px 20px 80px;
             text-align: center;
         }
 
@@ -127,161 +126,157 @@
             color: var(--text-muted);
             font-size: 0.95rem;
             letter-spacing: 1px;
-            margin-bottom: 40px;
+            margin-bottom: 45px;
         }
 
-        /* MUSIC PLAYER BAR */
-        .music-player {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 50px;
-            backdrop-filter: blur(12px);
-        }
-
-        .now-playing {
-            font-size: 0.8rem;
-            color: var(--gold);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-
-        .song-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            color: #fff;
-            margin-bottom: 15px;
-        }
-
-        .playlist-btns {
+        /* SONGS & MESSAGES LIST */
+        .songs-section {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
+            flex-direction: column;
+            gap: 28px;
+            margin-bottom: 65px;
         }
 
-        .track-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--text-muted);
-            padding: 8px 16px;
-            border-radius: 25px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .track-btn.active, .track-btn:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-            background: rgba(212, 175, 55, 0.1);
-        }
-
-        /* PHOTO GALLERY */
-        .section-title {
-            font-size: 2.2rem;
-            color: var(--rose);
-            margin-bottom: 30px;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
-            margin-bottom: 60px;
-        }
-
-        .photo-card {
+        .song-card {
             background: var(--card-bg);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            overflow: hidden;
-            transition: transform 0.4s ease, border-color 0.4s ease;
-        }
-
-        .photo-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--gold);
-        }
-
-        .photo-card img {
-            width: 100%;
-            height: 360px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .photo-caption {
-            padding: 18px 15px;
-            font-size: 0.9rem;
-            color: #e4e4e7;
-            font-style: italic;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.2rem;
-        }
-
-        /* LOVE LETTER */
-        .letter-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 20px;
-            padding: 35px 25px;
-            backdrop-filter: blur(10px);
-            margin-bottom: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .letter-card:hover { border-color: var(--gold); }
-
-        .letter-content {
-            display: none;
-            margin-top: 20px;
+            border-radius: 22px;
+            padding: 25px;
+            backdrop-filter: blur(12px);
+            transition: all 0.35s ease;
             text-align: left;
-            line-height: 1.85;
-            font-size: 0.96rem;
-            color: #e4e4e7;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 20px;
-            animation: fadeIn 0.8s ease;
         }
 
-        .letter-card.open .letter-content { display: block; }
-        .letter-card.open .tap-hint { display: none; }
-
-        /* INTERACTIVE QUESTION */
-        .question-box {
-            background: linear-gradient(145deg, rgba(29,20,41,0.85), rgba(9,7,13,0.95));
-            border: 1px solid rgba(224, 159, 159, 0.3);
-            border-radius: 20px;
-            padding: 40px 20px;
+        .song-card:hover, .song-card.playing {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.04);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
 
-        .btn-group {
-            margin-top: 25px;
+        .song-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .song-number {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, var(--rose), var(--gold));
+            color: #08060c;
+            border: none;
+            padding: 9px 22px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .video-wrapper {
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            aspect-ratio: 16 / 9;
+            max-height: 220px;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .song-message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.32rem;
+            line-height: 1.65;
+            color: #f4f4f5;
+            font-style: italic;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* ZARA MEMORY SECTION */
+        .zara-card {
+            background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(15,12,22,0.95));
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 24px;
+            padding: 45px 28px;
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        .zara-logo-box {
+            margin-bottom: 22px;
             display: flex;
             justify-content: center;
-            gap: 20px;
+        }
+
+        .zara-svg {
+            height: 46px;
+            fill: #ffffff;
+            letter-spacing: -3px;
+        }
+
+        .zara-tag {
+            font-size: 0.75rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .zara-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            line-height: 1.75;
+            color: #f5f5f7;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* INTERACTIVE QUESTION */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
         }
 
         .btn-yes {
             background: linear-gradient(45deg, var(--rose), var(--gold));
-            color: #09070d;
+            color: #08060c;
             border: none;
-            padding: 12px 32px;
+            padding: 13px 34px;
             border-radius: 30px;
             font-weight: 600;
             cursor: pointer;
             font-size: 0.95rem;
+            transition: transform 0.2s ease;
         }
+
+        .btn-yes:hover { transform: scale(1.05); }
 
         .btn-no {
             background: transparent;
             color: var(--text-muted);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 12px 26px;
+            padding: 13px 26px;
             border-radius: 30px;
             cursor: pointer;
             font-size: 0.9rem;
@@ -289,10 +284,18 @@
 
         #final-message {
             display: none;
-            margin-top: 20px;
+            margin-top: 22px;
             color: var(--gold);
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             font-weight: 500;
+            animation: fadeIn 0.6s ease;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            opacity: 0.65;
         }
 
         @keyframes fadeIn {
@@ -301,8 +304,9 @@
         }
 
         @media (max-width: 600px) {
-            .hero-title { font-size: 2.7rem; }
-            .intro-message { font-size: 1.45rem; }
+            .hero-title { font-size: 2.6rem; }
+            .intro-message { font-size: 1.4rem; }
+            .zara-text { font-size: 1.3rem; }
         }
     </style>
 </head>
@@ -310,134 +314,160 @@
 
     <canvas class="stars" id="starsCanvas"></canvas>
 
-    <!-- Hidden YouTube Player for Background Music -->
-    <div id="yt-player" style="position:fixed; top:-9999px; left:-9999px;"></div>
-
-    <!-- 1. INTRO SCREEN WITH SPECIAL MESSAGE -->
+    <!-- 1. INTRO SCREEN BEFORE ENTERING -->
     <div id="intro-screen">
         <div class="intro-badge">A Little Note Before You Enter ✨</div>
         <div class="intro-message" id="intro-typing"></div>
         <button class="enter-btn" id="enterBtn" onclick="enterSite()">Open Your Gift, Fati ❤️</button>
     </div>
 
-    <!-- 2. MAIN WEBSITE -->
+    <!-- 2. MAIN CONTENT -->
     <div class="container">
         <h1 class="hero-title">For You, Fati</h1>
-        <p class="subtitle">Every detail here was made with you in mind ✨</p>
+        <p class="subtitle">Five songs, five feelings, and one unforgettable memory ✨</p>
 
-        <!-- MUSIC PLAYLIST -->
-        <div class="music-player">
-            <div class="now-playing">♪ Soundtrack For Fati</div>
-            <div class="song-title" id="current-song-name">Ba3id Anak — Umm Kulthum</div>
-            <div class="playlist-btns">
-                <button class="track-btn active" onclick="playTrack(0, this)">1. Ba3id Anak</button>
-                <button class="track-btn" onclick="playTrack(1, this)">2. Maria Maria</button>
-                <button class="track-btn" onclick="playTrack(2, this)">3. Showbiz</button>
-                <button class="track-btn" onclick="playTrack(3, this)">4. The Night We Met</button>
+        <!-- SONGS WITH MESSAGES BELOW EACH -->
+        <div class="songs-section">
+
+            <!-- Song 1 -->
+            <div class="song-card" id="card-0">
+                <div class="song-header">
+                    <span class="song-number">Track 01 • For Your Timeless Soul</span>
+                    <button class="play-btn" onclick="playSong(0, 'VeSOeLqcSfc')">▶ Play Song</button>
+                </div>
+                <div class="video-wrapper">
+                    <iframe id="frame-0" src="https://www.youtube.com/embed/VeSOeLqcSfc?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+                <p class="song-message">
+                    "Some melodies never fade, just like the feeling you leave behind every time we talk. Classic, deep, and impossible to forget."
+                </p>
             </div>
+
+            <!-- Song 2 -->
+            <div class="song-card" id="card-1">
+                <div class="song-header">
+                    <span class="song-number">Track 02 • For Your Presence</span>
+                    <button class="play-btn" onclick="playSong(1, '4qUHx-PqXH8')">▶ Play Song</button>
+                </div>
+                <div class="video-wrapper">
+                    <iframe id="frame-1" src="https://www.youtube.com/embed/4qUHx-PqXH8?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+                <p class="song-message">
+                    "You have a rare energy that effortlessly catches attention without even trying — warm, captivating, and completely one of a kind."
+                </p>
+            </div>
+
+            <!-- Song 3 -->
+            <div class="song-card" id="card-2">
+                <div class="song-header">
+                    <span class="song-number">Track 03 • The Night We Met</span>
+                    <button class="play-btn" onclick="playSong(2, 'KtlgYxa6BMU')">▶ Play Song</button>
+                </div>
+                <div class="video-wrapper">
+                    <iframe id="frame-2" src="https://www.youtube.com/embed/KtlgYxa6BMU?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+                <p class="song-message">
+                    "Out of all the random days in life, the moment our paths crossed is still my favorite coincidence."
+                </p>
+            </div>
+
+            <!-- Song 4 -->
+            <div class="song-card" id="card-3">
+                <div class="song-header">
+                    <span class="song-number">Track 04 • Quiet Moments</span>
+                    <button class="play-btn" onclick="playSong(3, 'naUqWQ-of6o')">▶ Play Song</button>
+                </div>
+                <div class="video-wrapper">
+                    <iframe id="frame-3" src="https://www.youtube.com/embed/naUqWQ-of6o?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+                <p class="song-message">
+                    "Even in the quietest moments of the day, you are the thought that brings a genuine smile to my face."
+                </p>
+            </div>
+
+            <!-- Song 5 -->
+            <div class="song-card" id="card-4">
+                <div class="song-header">
+                    <span class="song-number">Track 05 • Always Worth It</span>
+                    <button class="play-btn" onclick="playSong(4, '41IaR01vEb0')">▶ Play Song</button>
+                </div>
+                <div class="video-wrapper">
+                    <iframe id="frame-4" src="https://www.youtube.com/embed/41IaR01vEb0?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+                <p class="song-message">
+                    "If I had to choose all over again, I would still pick every conversation, every laugh, and every second spent knowing you."
+                </p>
+            </div>
+
         </div>
 
-        <!-- HER PHOTOS GALLERY -->
-        <h2 class="section-title">Moments & Beauty</h2>
-        <div class="gallery">
-            <div class="photo-card">
-                <img src="photo1.jpg" alt="Fati">
-                <div class="photo-caption">"Effortless elegance under the night lights ✨"</div>
-            </div>
-            <div class="photo-card">
-                <img src="photo2.jpg" alt="Fati">
-                <div class="photo-caption">"A vibe that nobody else can match 🌙"</div>
-            </div>
-            <div class="photo-card">
-                <img src="photo3.jpg" alt="Fati">
-                <div class="photo-caption">"Soft, genuine, and unforgettable 🤍"</div>
-            </div>
-            <div class="photo-card">
-                <img src="photo4.jpg" alt="Fati">
-                <div class="photo-caption">"That smile that makes everything better 🌹"</div>
-            </div>
-        </div>
+        <!-- ZARA MEETING MEMORY & FINAL QUESTION -->
+        <div class="zara-card">
+            <div class="zara-tag">Where Our Story Started ✨</div>
 
-        <!-- INTERACTIVE LOVE LETTER -->
-        <div class="letter-card" onclick="this.classList.toggle('open')">
-            <div style="font-size: 2.3rem; margin-bottom: 8px;">💌</div>
-            <h2 style="font-size: 1.7rem; color: var(--gold);">Read My Letter To You</h2>
-            <p class="tap-hint" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">(Tap to open)</p>
-            <div class="letter-content">
-                <p>Dear <strong>Fati</strong>,</p><br>
-                <p>I wanted to create something timeless just for you — a small space that captures how truly special you are to me. From your energy to the way you carry yourself, there is something rare about you that stays on my mind.</p><br>
-                <p>Every song on this page reminds me of a different side of you: timeless like Umm Kulthum, captivating like Maria Maria, bold, and unforgettable like The Night We Met.</p><br>
-                <p style="color: var(--rose); font-style: italic;">Never forget how appreciated and admired you are. ✨</p>
+            <!-- ZARA LOGO -->
+            <div class="zara-logo-box">
+                <svg class="zara-svg" viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+                    <text x="50%" y="68" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="78" letter-spacing="-6" fill="#ffffff">ZARA</text>
+                </svg>
             </div>
-        </div>
 
-        <!-- INTERACTIVE QUESTION -->
-        <div class="question-box">
-            <h2 style="font-size: 1.9rem; margin-bottom: 10px;">One Last Thing...</h2>
-            <p style="color: var(--text-muted); font-size: 0.95rem;">When are we going out for coffee and making new memories together? ☕✨</p>
+            <p class="zara-text">
+                Do you remember that day at <strong>ZARA</strong>? What felt like an ordinary moment turned into a memory I still replay in my head. Out of everyone around, you were the only one who truly stood out.<br><br>
+                So tell me, Fati... when are we creating our next memory together? ☕🌹
+            </p>
+
             <div class="btn-group">
                 <button class="btn-yes" onclick="acceptInvite()">Whenever you say ❤️</button>
                 <button class="btn-no" id="noBtn" onmouseover="moveBtn()" onclick="moveBtn()">No</button>
             </div>
-            <p id="final-message">It's a date, Fati! Get ready for an amazing time 🌹✨</p>
+            <p id="final-message">It's a date, Fati! Looking forward to seeing you soon ✨🌹</p>
         </div>
+
+        <footer>
+            Made with care & attention — Exclusively for Fati ✨
+        </footer>
     </div>
 
     <script>
-        // 1. INTRO TYPING MESSAGE
-        const introText = "Before you step inside, Fati... I just want you to know that some people cross our path and quietly change everything for the better. You are one of those rare souls.";
+        // 1. INTRO TYPEWRITER MESSAGE
+        const introText = "Before you enter, Fati... I just want you to know that some people walk into our life by chance and quietly become our favorite part of the day. This little space was made just for you.";
         let idx = 0;
 
         function typeIntro() {
             if (idx < introText.length) {
                 document.getElementById("intro-typing").innerHTML += introText.charAt(idx);
                 idx++;
-                setTimeout(typeIntro, 42);
+                setTimeout(typeIntro, 40);
             } else {
                 document.getElementById("enterBtn").classList.add("show");
             }
         }
         window.onload = typeIntro;
 
-        // 2. YOUTUBE AUDIO PLAYLIST SETUP
-        const songs = [
-            { title: "Ba3id Anak — Umm Kulthum", id: "ul4z6sP_49E" },
-            { title: "Maria Maria — Santana ft. The Product G&B", id: "nPLV7lGbmT4" },
-            { title: "Showbiz", id: "2w3rM5e8w6Y" },
-            { title: "The Night We Met — Lord Huron", id: "KtlgYxa6BMU" }
-        ];
+        // 2. ENTER SITE & AUTO-PLAY FIRST SONG
+        function enterSite() {
+            document.getElementById('intro-screen').classList.add('fade-out');
+            playSong(0, 'VeSOeLqcSfc');
+        }
 
-        let player;
-        const tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(tag);
-
-        function onYouTubeIframeAPIReady() {
-            player = new YT.Player('yt-player', {
-                height: '0',
-                width: '0',
-                videoId: songs[0].id,
-                playerVars: { 'autoplay': 0, 'loop': 1 }
+        // 3. PLAY SELECTED SONG & STOP OTHERS
+        const allIds = ['VeSOeLqcSfc', '4qUHx-PqXH8', 'KtlgYxa6BMU', 'naUqWQ-of6o', '41IaR01vEb0'];
+        function playSong(index, videoId) {
+            allIds.forEach((id, i) => {
+                const frame = document.getElementById(`frame-${i}`);
+                const card = document.getElementById(`card-${i}`);
+                if (i === index) {
+                    frame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+                    card.classList.add('playing');
+                } else {
+                    frame.src = `https://www.youtube.com/embed/${id}?rel=0`;
+                    card.classList.remove('playing');
+                }
             });
         }
 
-        function enterSite() {
-            document.getElementById('intro-screen').classList.add('fade-out');
-            if (player && player.playVideo) {
-                player.playVideo();
-            }
-        }
-
-        function playTrack(index, btn) {
-            document.querySelectorAll('.track-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById('current-song-name').innerText = songs[index].title;
-            if (player && player.loadVideoById) {
-                player.loadVideoById(songs[index].id);
-            }
-        }
-
-        // 3. RUNAWAY NO BUTTON
+        // 4. RUNAWAY NO BUTTON
         function moveBtn() {
             const btn = document.getElementById('noBtn');
             const x = Math.random() * 160 - 80;
@@ -450,7 +480,7 @@
             document.getElementById('noBtn').style.display = 'none';
         }
 
-        // 4. FLOATING GOLD STARS
+        // 5. FLOATING GOLD STARS
         const canvas = document.getElementById('starsCanvas');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
